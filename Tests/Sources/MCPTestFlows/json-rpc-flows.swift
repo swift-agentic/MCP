@@ -4,8 +4,8 @@ import Primitives
 import TestFlows
 
 enum JSONRPCFlows {
-    static let flows: [TestFlow] = [
-        TestFlow("message-round-trip", tags: ["jsonrpc"]) {
+    static let flows: [Test] = [
+        Test("message-round-trip", tags: ["jsonrpc"]) {
             let messages: [JSONRPCMessage] = [
                 .request(.init(id: .int(7), method: "tools/list", params: .object([:]))),
                 .request(.init(id: .string("a"), method: "ping")),
@@ -25,7 +25,7 @@ enum JSONRPCFlows {
             return []
         },
 
-        TestFlow("frames-have-no-newline", tags: ["jsonrpc"]) {
+        Test("frames-have-no-newline", tags: ["jsonrpc"]) {
             let frame = try JSONRPCPeer.encode(
                 .request(.init(id: .int(1), method: "m", params: .string("two\nlines")))
             )
@@ -33,7 +33,7 @@ enum JSONRPCFlows {
             return []
         },
 
-        TestFlow("rejects-malformed", tags: ["jsonrpc"]) {
+        Test("rejects-malformed", tags: ["jsonrpc"]) {
             for (text, code) in [
                 ("{not json", -32700),
                 ("[1,2]", -32600),
@@ -51,7 +51,7 @@ enum JSONRPCFlows {
             return []
         },
 
-        TestFlow("requests-both-ways", tags: ["jsonrpc", "peer"]) {
+        Test("requests-both-ways", tags: ["jsonrpc", "peer"]) {
             let (a, b) = JSONRPCMemoryTransport.pair()
             let server = JSONRPCPeer(transport: a)
             let client = JSONRPCPeer(transport: b)

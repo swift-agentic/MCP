@@ -134,8 +134,8 @@ enum ServerFlows {
         return text
     }
 
-    static let flows: [TestFlow] = [
-        TestFlow("initialize-negotiates", tags: ["mcp", "lifecycle"]) {
+    static let flows: [Test] = [
+        Test("initialize-negotiates", tags: ["mcp", "lifecycle"]) {
             let connection = Connection(answer: .accept)
 
             let known = try await connection.initialize(capabilities: [:])
@@ -156,7 +156,7 @@ enum ServerFlows {
             return []
         },
 
-        TestFlow("elicitation-capability", tags: ["mcp", "elicitation"]) {
+        Test("elicitation-capability", tags: ["mcp", "elicitation"]) {
             try Expect.true(MCPClientCapabilities(raw: ["elicitation": .object([:])]).supportsFormElicitation, "{} means form")
             try Expect.true(MCPClientCapabilities(raw: ["elicitation": .object(["form": .object([:])])]).supportsFormElicitation, "form named")
             try Expect.false(MCPClientCapabilities(raw: ["elicitation": .object(["url": .object([:])])]).supportsFormElicitation, "url alone is not form")
@@ -164,7 +164,7 @@ enum ServerFlows {
             return []
         },
 
-        TestFlow("tool-asks-through-elicitation", tags: ["mcp", "elicitation"]) {
+        Test("tool-asks-through-elicitation", tags: ["mcp", "elicitation"]) {
             for answer in [MCPElicitationResult.Action.accept, .decline, .cancel] {
                 let connection = Connection(answer: answer)
                 _ = try await connection.initialize(capabilities: ["elicitation": .object([:])])
@@ -178,7 +178,7 @@ enum ServerFlows {
             return []
         },
 
-        TestFlow("fails-closed-without-elicitation", tags: ["mcp", "elicitation"]) {
+        Test("fails-closed-without-elicitation", tags: ["mcp", "elicitation"]) {
             let connection = Connection(answer: .accept)
             _ = try await connection.initialize(capabilities: [:])
 
@@ -189,7 +189,7 @@ enum ServerFlows {
             return []
         },
 
-        TestFlow("tools-list-and-errors", tags: ["mcp", "tools"]) {
+        Test("tools-list-and-errors", tags: ["mcp", "tools"]) {
             let connection = Connection(answer: .accept)
             _ = try await connection.initialize(capabilities: [:])
 
